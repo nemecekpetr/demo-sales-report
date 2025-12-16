@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(REVIEW) 2025 | Sales Performance Review | Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Primary */
+            --ant-green: #5bffc4;
+            --ant-black: #000000;
+            --ant-dark: #161616;
+            --ant-light-gray: #e7e8e9;
+            --ant-dark-gray: #aeb1b7;
+            /* Secondary */
+            --ant-light-brown: #ffe4c1;
+            --ant-light-purple: #dad4ff;
+            --ant-yellow: #fffd92;
+            --ant-pink: #ffe2eb;
+            --ant-light-blue: #d7edff;
+            /* Accents */
+            --ant-danger: #fe1b3f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ant-black);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .vysvedceni {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        /* Header - bold, disruptive */
+        .header {
+            background: var(--ant-black);
+            color: white;
+            padding: 56px 48px 48px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--ant-green);
+            margin-bottom: 32px;
+        }
+
+        .logo span {
+            color: var(--ant-green);
+        }
+
+        .title {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+            letter-spacing: -2px;
+        }
+
+        .title span {
+            color: var(--ant-green);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 300;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .tagline {
+            font-size: 15px;
+            color: var(--ant-dark-gray);
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        .tagline strong {
+            color: var(--ant-green);
+            font-weight: 600;
+        }
+
+        .year-badge {
+            position: absolute;
+            top: 56px;
+            right: 48px;
+            background: var(--ant-green);
+            color: var(--ant-black);
+            padding: 14px 28px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        /* Content */
+        .content {
+            padding: 0;
+        }
+
+        /* Summary section - the WOW */
+        .summary-section {
+            background: var(--ant-green);
+            padding: 48px;
+        }
+
+        .summary-header {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            color: var(--ant-black);
+        }
+
+        .summary-header span {
+            opacity: 0.5;
+        }
+
+        .rating-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .rating-row {
+            display: grid;
+            grid-template-columns: 160px 70px 1fr;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            align-items: baseline;
+        }
+
+        .rating-row:last-child {
+            border-bottom: none;
+        }
+
+        .rating-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ant-black);
+        }
+
+        .rating-stars {
+            font-size: 16px;
+            color: var(--ant-black);
+            letter-spacing: 2px;
+        }
+
+        .rating-stars.stars-2 {
+            color: rgba(0,0,0,0.5);
+        }
+
+        .rating-stars.stars-1 {
+            color: rgba(0,0,0,0.35);
+        }
+
+        .rating-desc {
+            font-size: 13px;
+            color: rgba(0,0,0,0.6);
+            line-height: 1.4;
+        }
+
+        .summary-conclusion {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px solid var(--ant-black);
+        }
+
+        .conclusion-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ant-black);
+            margin-bottom: 12px;
+        }
+
+        .summary-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--ant-black);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Sections */
+        .section {
+            padding: 48px;
+            border-bottom: 1px solid var(--ant-light-gray);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .section-tag {
+            background: var(--ant-black);
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .section-tag.wow {
+            background: var(--ant-green);
+            color: var(--ant-black);
+        }
+
+        .section-tag.wtf {
+            background: var(--ant-light-brown);
+            color: var(--ant-black);
+        }
+
+        .section-tag.next {
+            background: var(--ant-light-purple);
+            color: var(--ant-black);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--ant-black);
+            letter-spacing: -0.5px;
+        }
+
+        /* Data section */
+        .data-section {
+            background: var(--ant-black);
+        }
+
+        .data-section .section-tag {
+            background: var(--ant-green);
+            color: var(--ant-black);
+        }
+
+        .data-section .section-title {
+            color: white;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .data-card {
+            background: var(--ant-dark);
+            padding: 24px;
+        }
+
+        .data-card.highlight {
+            background: var(--ant-green);
+        }
+
+        .data-card.highlight .data-value,
+        .data-card.highlight .data-label {
+            color: var(--ant-black);
+        }
+
+        .data-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .data-label {
+            font-size: 13px;
+            color: var(--ant-dark-gray);
+            font-weight: 500;
+        }
+
+        .data-change {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .data-change.positive {
+            color: var(--ant-green);
+        }
+
+        .data-change.negative {
+            color: #ff6b6b;
+        }
+
+        .data-card.highlight .data-change {
+            color: var(--ant-black);
+            opacity: 0.7;
+        }
+
+        .data-previous {
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 6px;
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .data-previous-dark {
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 6px;
+            color: var(--ant-dark-gray);
+        }
+
+        .data-commentary {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .commentary-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px 24px;
+            border-radius: 8px;
+            border-left: 3px solid var(--ant-green);
+        }
+
+        .commentary-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ant-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .commentary-item p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--ant-light-gray);
+            margin: 0;
+        }
+
+        /* Success badge - dopamine boost */
+        .success-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--ant-green) 0%, #4de6b0 50%, var(--ant-green) 100%);
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ant-black);
+            box-shadow:
+                0 4px 15px rgba(91, 255, 196, 0.4),
+                0 0 30px rgba(91, 255, 196, 0.2),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 60%
+            );
+            animation: shine 4s ease-in-out infinite;
+        }
+
+        .success-badge .arrow {
+            font-size: 20px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .success-badge .value {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .data-card.highlight .success-badge {
+            background: linear-gradient(135deg, var(--ant-black) 0%, #333 50%, var(--ant-black) 100%);
+            background-size: 200% 200%;
+            color: var(--ant-green);
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        /* Revenue section success badge */
+        .revenue-success-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #000 0%, #222 50%, #000 100%);
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--ant-green);
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .revenue-success-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(91, 255, 196, 0.15) 50%,
+                transparent 60%
+            );
+            animation: shine 4s ease-in-out infinite;
+        }
+
+        .revenue-success-badge .arrow {
+            font-size: 22px;
+            animation: bounce 1s ease-in-out infinite;
+            color: var(--ant-green);
+        }
+
+        /* Revenue section */
+        .revenue-section {
+            background: var(--ant-black);
+        }
+
+        .revenue-section .section-tag {
+            background: var(--ant-green);
+            color: var(--ant-black);
+        }
+
+        .revenue-section .section-title {
+            color: white;
+        }
+
+        /* Revenue Hero - horizontal comparison */
+        .revenue-hero {
+            background: var(--ant-dark);
+            padding: 48px;
+            margin-bottom: 24px;
+        }
+
+        .revenue-comparison {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .revenue-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .revenue-bar-horizontal {
+            width: 160px;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .revenue-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #444, #666);
+            border-radius: 4px;
+        }
+
+        .revenue-bar-fill.glow {
+            background: linear-gradient(90deg, var(--ant-green), #7fffd4);
+            box-shadow: 0 0 20px rgba(91, 255, 196, 0.4);
+        }
+
+        .revenue-amount {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -2px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .revenue-column.large .revenue-amount {
+            color: var(--ant-green);
+            font-size: 56px;
+        }
+
+        .revenue-year-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ant-dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .revenue-arrow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .revenue-growth-arrow {
+            font-size: 40px;
+            color: var(--ant-green);
+            animation: arrow-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrow-pulse {
+            0%, 100% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(8px); opacity: 0.7; }
+        }
+
+        .revenue-difference {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(91, 255, 196, 0.1);
+            border: 2px solid var(--ant-green);
+            border-radius: 8px;
+        }
+
+        .diff-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ant-dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .diff-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--ant-green);
+            letter-spacing: -1px;
+        }
+
+        .revenue-column.large .revenue-year-label {
+            color: var(--ant-green);
+        }
+
+        .revenue-chart {
+            background: var(--ant-dark);
+            padding: 32px;
+            position: relative;
+        }
+
+        .chart-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ant-dark-gray);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modern horizontal bar chart */
+        .chart-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 40px 80px 1fr;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 0;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .chart-row:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .chart-row.highlight {
+            background: rgba(91, 255, 196, 0.08);
+        }
+
+        .row-month {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ant-dark-gray);
+            text-transform: uppercase;
+        }
+
+        .chart-row.highlight .row-month {
+            color: var(--ant-green);
+        }
+
+        .row-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: white;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chart-row.highlight .row-value {
+            color: var(--ant-green);
+        }
+
+        .row-bar-container {
+            height: 24px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .row-bar {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(91, 255, 196, 0.6), rgba(91, 255, 196, 0.8));
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .chart-row:hover .row-bar {
+            background: linear-gradient(90deg, var(--ant-green), #7fffd4);
+            box-shadow: 0 0 20px rgba(91, 255, 196, 0.3);
+        }
+
+        .chart-row.highlight .row-bar {
+            background: linear-gradient(90deg, var(--ant-green), #7fffd4);
+            box-shadow: 0 0 30px rgba(91, 255, 196, 0.4);
+        }
+
+        /* 2024 background bar for comparison */
+        .row-bar-2024-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: rgba(174, 177, 183, 0.3);
+            border-radius: 4px;
+            z-index: 1;
+        }
+
+        /* Chart legend */
+        .chart-legend {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--ant-dark-gray);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+        .legend-color.color-2024 {
+            background: rgba(174, 177, 183, 0.6);
+        }
+
+        .legend-color.color-2025 {
+            background: var(--ant-green);
+        }
+
+        /* Dual values display */
+        .row-values {
+            display: flex;
+            gap: 12px;
+            min-width: 160px;
+            justify-content: flex-end;
+        }
+
+        .val-2024 {
+            color: rgba(174, 177, 183, 0.8);
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .val-2025 {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .chart-row.highlight .val-2025 {
+            color: var(--ant-green);
+            text-shadow: 0 0 8px rgba(91, 255, 196, 0.5);
+        }
+
+        /* Chart analysis */
+        .chart-analysis {
+            margin-top: 32px;
+            padding: 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--ant-green);
+        }
+
+        .chart-analysis-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ant-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .chart-analysis p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--ant-light-gray);
+            margin: 0;
+        }
+
+        /* Strengths - WOW */
+        .strengths-section {
+            background: #fff;
+        }
+
+        .strength-list {
+            list-style: none;
+        }
+
+        .strength-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--ant-light-gray);
+            display: grid;
+            grid-template-columns: 32px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .strength-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .strength-check {
+            width: 32px;
+            height: 32px;
+            background: var(--ant-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .strength-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--ant-black);
+        }
+
+        .strength-content p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Improvements - WTF to fix */
+        .improvements-section {
+            background: var(--ant-light-brown);
+        }
+
+        .improvement-list {
+            list-style: none;
+        }
+
+        .improvement-item {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .improvement-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .improvement-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .improvement-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--ant-black);
+            color: var(--ant-light-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .improvement-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ant-black);
+        }
+
+        .improvement-desc {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            padding-left: 40px;
+        }
+
+        /* Future - NEXT */
+        .future-section {
+            background: var(--ant-light-purple);
+        }
+
+        .future-list {
+            list-style: none;
+        }
+
+        .future-item {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 32px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .future-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .future-arrow {
+            width: 32px;
+            height: 32px;
+            background: var(--ant-black);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .future-text {
+            font-size: 16px;
+            color: var(--ant-black);
+            line-height: 1.5;
+            padding-top: 4px;
+        }
+
+        .future-text strong {
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--ant-black);
+            color: white;
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            color: var(--ant-green);
+        }
+
+        .footer-logo span {
+            color: var(--ant-green);
+        }
+
+        .footer-claim {
+            font-size: 13px;
+            color: var(--ant-dark-gray);
+        }
+
+        .footer-claim strong {
+            color: var(--ant-green);
+        }
+
+        /* Demo notice */
+        .demo-notice {
+            background: var(--ant-light-purple);
+            color: var(--ant-black);
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .vysvedceni {
+                box-shadow: none;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .header {
+                padding: 32px 24px;
+            }
+
+            .title {
+                font-size: 36px;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .year-badge {
+                top: 24px;
+                right: 24px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 32px 24px;
+            }
+
+            .summary-section {
+                padding: 32px 24px;
+            }
+
+            .rating-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .revenue-comparison {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .revenue-amount {
+                font-size: 36px;
+            }
+
+            .footer {
+                padding: 24px;
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vysvedceni">
+        <div class="demo-notice">
+            DEMO VERZE — Ukázka systému hodnocení obchodníků
+        </div>
+        <header class="header">
+            <div class="logo"><span>(</span>your-company<span>)</span></div>
+            <h1 class="title"><span>(</span>REVIEW<span>)</span></h1>
+            <p class="name">Sales Representative</p>
+            <div class="year-badge">2025</div>
+        </header>
+
+        <main class="content">
+            <!-- Summary - celkové hodnocení -->
+            <section class="summary-section">
+                <div class="summary-header">(SHRNUTÍ) <span>— hodnocení kompetencí</span></div>
+                <div class="rating-list">
+                    <div class="rating-row">
+                        <span class="rating-label">Výsledky</span>
+                        <span class="rating-stars">★★★</span>
+                        <span class="rating-desc">Výborné výsledky v oblasti upsell a cross-sell. Schopnost uzavírat velké dealy s korporátními klienty. Nejvýznamnější úspěch roku — akvizice strategického klienta s ročním potenciálem přes 2M Kč.</span>
+                    </div>
+                    <div class="rating-row">
+                        <span class="rating-label">Doménová znalost</span>
+                        <span class="rating-stars">★★★</span>
+                        <span class="rating-desc">Hluboké porozumění odvětví a technologickým trendům. Schopnost vést odborné diskuse s technicky zdatnými klienty a identifikovat jejich skutečné potřeby.</span>
+                    </div>
+                    <div class="rating-row">
+                        <span class="rating-label">Obchodní myšlení</span>
+                        <span class="rating-stars stars-2">★★</span>
+                        <span class="rating-desc">Dobré strategické uvažování při vyjednávání. Prostor pro zlepšení v oblasti aktivního huntingu nových příležitostí mimo existující síť kontaktů.</span>
+                    </div>
+                    <div class="rating-row">
+                        <span class="rating-label">Spolupráce</span>
+                        <span class="rating-stars stars-2">★★</span>
+                        <span class="rating-desc">Efektivní spolupráce s delivery týmem. Příležitost ke zlepšení v oblasti předávání informací a dokumentace obchodních případů.</span>
+                    </div>
+                    <div class="rating-row">
+                        <span class="rating-label">Akvizice</span>
+                        <span class="rating-stars stars-1">★</span>
+                        <span class="rating-desc">Slabší výkon v čisté akvizici nových klientů z trhu. Převážná závislost na inbound poptávkách a doporučeních. Klíčová oblast pro rozvoj v roce 2026.</span>
+                    </div>
+                </div>
+                <div class="summary-conclusion">
+                    <div class="conclusion-label">Hodnocení managementu:</div>
+                    <p class="summary-text">
+                        „Tvůj rok 2025 ukázal jasné silné stránky v péči o existující klienty a schopnosti uzavírat velké dealy. Konverzní poměr u stávajících klientů nad 70% je výborný výsledek.<br><br>Pro rok 2026 je klíčové zaměřit se na aktivní akvizici. Máš potenciál růst — teď je čas ho naplno využít."
+                    </p>
+                </div>
+            </section>
+
+            <!-- DATA - Obchodní čísla -->
+            <section class="section data-section">
+                <div class="section-header">
+                    <span class="section-tag">(DATA)</span>
+                    <h2 class="section-title">Čísla 2025</h2>
+                </div>
+                <div class="data-grid">
+                    <div class="data-card">
+                        <div class="data-value">4,5 M Kč</div>
+                        <div class="data-label">New business revenue</div>
+                        <div class="data-previous-dark">2024: 2,1 M Kč</div>
+                        <div class="data-change positive">+114 % YoY</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-value">1,8 M Kč</div>
+                        <div class="data-label">Upsell revenue</div>
+                        <div class="data-previous-dark">2024: 1,2 M Kč</div>
+                        <div class="data-change positive">+50 % YoY</div>
+                    </div>
+                    <div class="data-card highlight">
+                        <div class="data-value">380 000 Kč</div>
+                        <div class="data-label">Průměrná hodnota dealu</div>
+                        <div class="data-previous">2024: 95 000 Kč</div>
+                        <div class="success-badge">
+                            <span class="arrow">↑</span>
+                            <span class="value">+300 % YoY</span>
+                        </div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-value">28 dní</div>
+                        <div class="data-label">Doba obchodního cyklu</div>
+                        <div class="data-previous-dark">2024: 14 dní</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-value">32 %</div>
+                        <div class="data-label">Win rate (new biz)</div>
+                        <div class="data-previous-dark">2024: 28 %</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-value">72 %</div>
+                        <div class="data-label">Win rate (upsell)</div>
+                        <div class="data-previous-dark">2024: 65 %</div>
+                    </div>
+                </div>
+                <div class="data-commentary">
+                    <div class="commentary-item">
+                        <span class="commentary-label">K průměrné hodnotě dealu:</span>
+                        <p>Nárůst +300 % odpovídá strategickému směřování firmy na větší klienty. Delší obchodní cyklus je očekávaný důsledek práce s většími projekty.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REVENUE - Fakturace -->
+            <section class="section revenue-section">
+                <div class="section-header">
+                    <span class="section-tag">(REVENUE)</span>
+                    <h2 class="section-title">Fakturace</h2>
+                </div>
+                <div class="revenue-hero">
+                    <div class="revenue-comparison">
+                        <div class="revenue-column">
+                            <div class="revenue-year-label">2024</div>
+                            <div class="revenue-amount">5,2 M</div>
+                            <div class="revenue-bar-horizontal">
+                                <div class="revenue-bar-fill" style="width: 76%"></div>
+                            </div>
+                        </div>
+                        <div class="revenue-arrow-container">
+                            <div class="revenue-growth-arrow">→</div>
+                            <div class="revenue-success-badge">
+                                <span class="arrow">↑</span>
+                                <span class="value">+32 %</span>
+                            </div>
+                        </div>
+                        <div class="revenue-column large">
+                            <div class="revenue-year-label">2025</div>
+                            <div class="revenue-amount">6,9 M</div>
+                            <div class="revenue-bar-horizontal">
+                                <div class="revenue-bar-fill glow" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="revenue-difference">
+                        <span class="diff-label">Nárůst</span>
+                        <span class="diff-value">+1,7 M Kč</span>
+                    </div>
+                </div>
+                <div class="revenue-chart">
+                    <div class="chart-title">Měsíční porovnání 2024 vs 2025 (uhrazeno)</div>
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-color color-2024"></span> 2024</div>
+                        <div class="legend-item"><span class="legend-color color-2025"></span> 2025</div>
+                    </div>
+                    <div class="chart-rows">
+                        <div class="chart-row">
+                            <span class="row-month">Led</span>
+                            <span class="row-values"><span class="val-2024">380 tis.</span><span class="val-2025">420 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 38%"></div>
+                                <div class="row-bar" style="width: 42%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Úno</span>
+                            <span class="row-values"><span class="val-2024">290 tis.</span><span class="val-2025">380 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 29%"></div>
+                                <div class="row-bar" style="width: 38%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Bře</span>
+                            <span class="row-values"><span class="val-2024">450 tis.</span><span class="val-2025">520 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 45%"></div>
+                                <div class="row-bar" style="width: 52%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Dub</span>
+                            <span class="row-values"><span class="val-2024">410 tis.</span><span class="val-2025">480 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 41%"></div>
+                                <div class="row-bar" style="width: 48%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Kvě</span>
+                            <span class="row-values"><span class="val-2024">520 tis.</span><span class="val-2025">610 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 52%"></div>
+                                <div class="row-bar" style="width: 61%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Čvn</span>
+                            <span class="row-values"><span class="val-2024">480 tis.</span><span class="val-2025">550 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 48%"></div>
+                                <div class="row-bar" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Čvc</span>
+                            <span class="row-values"><span class="val-2024">320 tis.</span><span class="val-2025">390 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 32%"></div>
+                                <div class="row-bar" style="width: 39%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Srp</span>
+                            <span class="row-values"><span class="val-2024">280 tis.</span><span class="val-2025">350 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 28%"></div>
+                                <div class="row-bar" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Zář</span>
+                            <span class="row-values"><span class="val-2024">510 tis.</span><span class="val-2025">680 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 51%"></div>
+                                <div class="row-bar" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Říj</span>
+                            <span class="row-values"><span class="val-2024">440 tis.</span><span class="val-2025">720 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 44%"></div>
+                                <div class="row-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <span class="row-month">Lis</span>
+                            <span class="row-values"><span class="val-2024">580 tis.</span><span class="val-2025">850 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 58%"></div>
+                                <div class="row-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-row highlight">
+                            <span class="row-month">Pro</span>
+                            <span class="row-values"><span class="val-2024">540 tis.</span><span class="val-2025">1 000 tis.</span></span>
+                            <div class="row-bar-container">
+                                <div class="row-bar-2024-bg" style="width: 54%"></div>
+                                <div class="row-bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-analysis">
+                        <div class="chart-analysis-title">Analytický komentář</div>
+                        <p>
+                            Konzistentní růst napříč všemi měsíci roku. Silný finiš ve Q4 s rekordním prosincem díky uzavření klíčového dealu.
+                            Průměrná měsíční fakturace vzrostla z 433 tis. na 579 tis. Kč (+34 %).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WOW - Silné stránky -->
+            <section class="section strengths-section">
+                <div class="section-header">
+                    <span class="section-tag wow">(WOW)</span>
+                    <h2 class="section-title">Co děláš skvěle</h2>
+                </div>
+                <ul class="strength-list">
+                    <li class="strength-item">
+                        <div class="strength-check">+</div>
+                        <div class="strength-content">
+                            <h4>Budování dlouhodobých vztahů</h4>
+                            <p>Vynikající schopnost udržovat a rozvíjet vztahy s klíčovými klienty. Vysoký konverzní poměr u existujících klientů (72%) dokazuje důvěru, kterou si u nich budujete.</p>
+                        </div>
+                    </li>
+                    <li class="strength-item">
+                        <div class="strength-check">+</div>
+                        <div class="strength-content">
+                            <h4>Strategický networking</h4>
+                            <p>Aktivní účast na oborových akcích a konferencích. Schopnost systematicky vytěžovat kontakty a budovat síť v odvětví.</p>
+                        </div>
+                    </li>
+                    <li class="strength-item">
+                        <div class="strength-check">+</div>
+                        <div class="strength-content">
+                            <h4>Odbornost a konzultativní přístup</h4>
+                            <p>Hluboká znalost produktu a trhu umožňuje vést kvalitní konzultativní rozhovory. Klienti oceňují expertní přístup a schopnost identifikovat jejich skutečné potřeby.</p>
+                        </div>
+                    </li>
+                    <li class="strength-item">
+                        <div class="strength-check">+</div>
+                        <div class="strength-content">
+                            <h4>Schopnost uzavírat velké dealy</h4>
+                            <p>Prokázaná schopnost dotáhnout komplexní obchodní případy s korporátními klienty. Nárůst průměrné hodnoty dealu o 300% svědčí o posunu ke strategičtějším zakázkám.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- WTF - Oblasti ke zlepšení -->
+            <section class="section improvements-section">
+                <div class="section-header">
+                    <span class="section-tag wtf">(FOCUS)</span>
+                    <h2 class="section-title">Na čem zapracovat</h2>
+                </div>
+                <ul class="improvement-list">
+                    <li class="improvement-item">
+                        <div class="improvement-header">
+                            <span class="improvement-icon">!</span>
+                            <span class="improvement-title">Aktivní hunting nových klientů</span>
+                        </div>
+                        <p class="improvement-desc">
+                            Převážná část nových příležitostí přichází z inbound kanálů nebo doporučení. Pro další růst je nutné posílit proaktivní oslovování nových klientů z cíleného target listu.
+                        </p>
+                    </li>
+                    <li class="improvement-item">
+                        <div class="improvement-header">
+                            <span class="improvement-icon">!</span>
+                            <span class="improvement-title">Konzistence v CRM a forecastingu</span>
+                        </div>
+                        <p class="improvement-desc">
+                            Pravidelná aktualizace dat v CRM je klíčová pro přesné plánování kapacit a forecastování. Zaměřte se na to, aby tyto procesní věci byly automatické a nevyžadovaly připomínání.
+                        </p>
+                    </li>
+                    <li class="improvement-item">
+                        <div class="improvement-header">
+                            <span class="improvement-icon">!</span>
+                            <span class="improvement-title">Využívání AI nástrojů</span>
+                        </div>
+                        <p class="improvement-desc">
+                            Prostor pro zlepšení ve využívání moderních AI nástrojů pro zefektivnění obchodního procesu — od prospektingu přes přípravu nabídek až po follow-up komunikaci.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- NEXT - Plán do budoucna -->
+            <section class="section future-section">
+                <div class="section-header">
+                    <span class="section-tag next">(2026)</span>
+                    <h2 class="section-title">Kam dál</h2>
+                </div>
+                <ul class="future-list">
+                    <li class="future-item">
+                        <span class="future-arrow">→</span>
+                        <span class="future-text"><strong>Transformace na aktivního huntera</strong> — Zaměřit se na proaktivní oslovování nových klientů z definovaného target listu. Cíl: minimálně 30% nového business z vlastní aktivity.</span>
+                    </li>
+                    <li class="future-item">
+                        <span class="future-arrow">→</span>
+                        <span class="future-text"><strong>Profesionalizace osobního brandingu</strong> — Systematicky budovat expertní pozici v odvětví prostřednictvím LinkedIn, odborných článků a vystoupení na konferencích.</span>
+                    </li>
+                    <li class="future-item">
+                        <span class="future-arrow">→</span>
+                        <span class="future-text"><strong>Implementace AI do obchodního procesu</strong> — Aktivně experimentovat s AI nástroji a najít způsoby, jak zefektivnit jednotlivé fáze sales procesu.</span>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-logo"><span>(</span>your-company<span>)</span></div>
+            <div class="footer-claim"><strong>(FOCUS)</strong> areas → <strong>(WOW)</strong> results</div>
+        </footer>
+    </div>
+</body>
+</html>
